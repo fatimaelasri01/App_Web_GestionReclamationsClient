@@ -31,7 +31,7 @@
     </section>
 
     <section id="reclamations">
-        <h2>Gestion Reclamations</h2>
+        <h2>Gestion de Reclamations</h2>
 
         <a href="${pageContext.request.contextPath}/admin/gestionReclamations.jsp">
             <button>Voir toutes les réclamations -></button>
@@ -48,7 +48,7 @@
             }else{
                 List<Reclamation> reclamations = (List<Reclamation>)request.getAttribute("reclamations");
         %>
-        <table border="1">
+        <table>
             <thead>
             <tr>
                 <th>ID</th>
@@ -62,12 +62,22 @@
             </thead>
             <tbody>
             <%
+                int i = 0;
                 for(Reclamation reclamation : reclamations) {
             %>
             <tr>
-                <td><%= reclamation.getIdReclamation() %>></td>
+                <td><%= reclamation.getIdReclamation() %></td>
+                <td><%= reclamation.getObjet() %></td>
+                <td><%= reclamation.getDescription() %></td>
+                <td><%= reclamation.getDateCreation() %></td>
+                <td><%= reclamation.getStatut() %></td>
+                <td><%= reclamation.getReponse() %></td>
+                <td></td>
             </tr>
             <%
+                    i++;
+                    if(i == 5)
+                        break;
                 }
             %>
             </tbody>

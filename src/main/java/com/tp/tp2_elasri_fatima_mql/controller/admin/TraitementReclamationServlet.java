@@ -31,10 +31,12 @@ public class TraitementReclamationServlet extends HttpServlet {
         boolean modifieStatut = reclamationDAO.modifierStatutReclamation(idReclamation, statut);
         boolean enregistreRep = reclamationDAO.enregistrerReponse(idReclamation, reponse);
         if(modifieStatut && enregistreRep){
-            req.setAttribute("msgSuccess", "reclamation traitee avec success !");
+            System.out.println("reclamation traitee avec success !");
+            //req.setAttribute("msgSuccess", "reclamation traitee avec success !");
             req.getRequestDispatcher("gestionReclamations").forward(req, rep);
         }else{
-            req.setAttribute("msgErreur", "Erreur lors de traitement de reclamation !");
+            System.out.println("Erreur lors de traitement de reclamation !");
+            //req.setAttribute("msgErreur", "Erreur lors de traitement de reclamation !");
             req.getRequestDispatcher("gestionReclamations.jsp").forward(req, rep);
         }
     }
