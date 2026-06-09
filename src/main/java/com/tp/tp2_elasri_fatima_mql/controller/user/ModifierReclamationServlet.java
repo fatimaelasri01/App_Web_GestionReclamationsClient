@@ -14,7 +14,7 @@ import java.sql.Connection;
 @WebServlet("/ModifierReclamation")
 public class ModifierReclamationServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse rep) throws ServletException, IOException{
-        req.getRequestDispatcher("modifierReclamation.jsp").forward(req, rep);
+        req.getRequestDispatcher("/user/modifierReclamation.jsp").forward(req, rep);
     }
 
     protected void doPost(HttpServletRequest req, HttpServletResponse rep) throws ServletException, NumberFormatException, IOException{
@@ -33,11 +33,11 @@ public class ModifierReclamationServlet extends HttpServlet {
 
         boolean modifieRec = reclamationDAO.modifierReclamation(reclamation);
         if(modifieRec){
-            req.setAttribute("msgSuccess", "reclamation modifiee avec success !");
-            req.getRequestDispatcher("listeReclamation").forward(req, rep);
+            req.getSession().setAttribute("msgSuccess", "reclamation modifiee avec success !");
+            rep.sendRedirect(req.getContextPath() + "/ListeReclamations");
         }else{
             req.setAttribute("msgErreur", "Erreur lors d' enregistrement de reclamation !");
-            req.getRequestDispatcher("modifierReclamation.jsp").forward(req, rep);
+            req.getRequestDispatcher("/user/modifierReclamation.jsp").forward(req, rep);
         }
     }
 }

@@ -21,10 +21,11 @@ public class DetailsReclamationServlet extends HttpServlet {
 
         Reclamation reclamation = reclamationDAO.getReclamationParID(idReclamation);
         if(reclamation == null){
-            req.setAttribute("msgErreur", "Erreur lors de recuperation de detail de reclamation");
+            req.getSession().setAttribute("msgErreur", "Erreur lors de recuperation de detail de reclamation!");
+            rep.sendRedirect(req.getContextPath() + "/ListeReclamations");
         }else{
             req.setAttribute("reclamation", reclamation);
         }
-        req.getRequestDispatcher("detailsReclamation.jsp").forward(req, rep);
+        req.getRequestDispatcher("/user/detailsReclamation.jsp").forward(req, rep);
     }
 }

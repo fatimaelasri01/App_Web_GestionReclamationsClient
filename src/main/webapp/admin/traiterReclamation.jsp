@@ -12,19 +12,21 @@
 <html>
 <head>
     <title>Traitement de Reclamation</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin/traiterReclamation.css">
 </head>
 <body>
+    <jsp:include page="/admin/headerAdmin.jsp"/>
+
     <%
         Connection con = (Connection) request.getServletContext().getAttribute("connection");
         ReclamationDAO reclamationDAO = new ReclamationDAO(con);
         int idRec = Integer.parseInt(request.getParameter("idReclamation"));
         Reclamation reclamation = reclamationDAO.getReclamationParID(idRec);
     %>
-    <jsp:include page="/admin/headerAdmin.jsp"/>
 
     <h2>Traitement d'une Reclamation</h2>
 
-    <form action="${pageContext.request.contextPath}/TraitementReclamation" method="post">
+    <form class="form" action="${pageContext.request.contextPath}/TraitementReclamation" method="post">
 
         <label for="idRec">ID Réclamation :</label>
         <input type="text" id="idRec" value="<%= reclamation.getIdReclamation() %>" readonly>
@@ -58,5 +60,7 @@
         </textarea><br><br>
         <input type="Submit" value="Enregistrer"/>
     </form>
+
+    <jsp:include page="/admin/footerAdmin.jsp"/>
 </body>
 </html>

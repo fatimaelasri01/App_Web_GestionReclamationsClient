@@ -24,7 +24,7 @@
     </nav>
 
     <div class="deconnecter">
-        <form action="${pageContext.request.contextPath}/LogoutServlet" method="post">
+        <form action="${pageContext.request.contextPath}/LogoutServlet" method="get">
             <input type="submit" value="deconnecter"/>
         </form>
     </div>

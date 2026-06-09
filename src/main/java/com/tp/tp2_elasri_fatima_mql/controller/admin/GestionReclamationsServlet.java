@@ -15,6 +15,17 @@ import java.util.List;
 @WebServlet("/GestionReclamations")
 public class GestionReclamationsServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse rep) throws ServletException, IOException {
+        String msgSuccess = (String) req.getSession().getAttribute("msgSuccess");
+        if(msgSuccess != null) {
+            req.setAttribute("msgSuccess", msgSuccess);
+            req.getSession().removeAttribute("msgSuccess"); // important : nettoyer après
+        }
+
+        String msgErreur = (String) req.getSession().getAttribute("msgErreur");
+        if(msgErreur != null) {
+            req.setAttribute("msgErreur", msgSuccess);
+            req.getSession().removeAttribute("msgErreur"); // important : nettoyer après
+        }
 
         Connection con = (Connection) getServletContext().getAttribute("connection");
 
@@ -22,12 +33,12 @@ public class GestionReclamationsServlet extends HttpServlet {
 
         List<Reclamation> reclamations = reclamationDAO.getReclamations();
         if(reclamations.isEmpty()){
-            req.setAttribute("isRec", false);
+            System.out.printf("aucunne reclamation declaree");
             req.setAttribute("msgInfo", "aucunne reclamation declaree");
         }else{
-            req.setAttribute("isRec", true);
+            System.out.println("return liste reclamations");
             req.setAttribute("reclamations", reclamations);
         }
-        req.getRequestDispatcher("gestionReclamations.jsp").forward(req, rep);
+        req.getRequestDispatcher("/admin/gestionReclamations.jsp").forward(req, rep);
     }
 }

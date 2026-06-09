@@ -8,15 +8,18 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ page import="com.tp.tp2_elasri_fatima_mql.model.Reclamation" %>
 <%@ page import="java.util.List" %>
+<%@ page import="java.sql.Connection" %>
+<%@ page import="com.tp.tp2_elasri_fatima_mql.dao.ReclamationDAO" %>
 <html>
 <head>
     <title>Accueil Admin</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin/accueilAdmin.css">
 </head>
 <body>
     <jsp:include page="/admin/headerAdmin.jsp"/>
 
     <section id="home">
-        <h2>Bienvenue <%= session.getAttribute("nomUtilisateur") %> sur ReclamObj</h2>
+        <h2>Bienvenue <span style="color: #856404"> <%= session.getAttribute("nomUtilisateur") %> </span> sur ReclamObj</h2>
 
         <p>
             ReclamObj c est un module de gestion des réclamations clients permettant aux clients de déposer des réclamations
@@ -33,20 +36,22 @@
     <section id="reclamations">
         <h2>Gestion de Reclamations</h2>
 
-        <a href="${pageContext.request.contextPath}/admin/gestionReclamations.jsp">
+        <a href="${pageContext.request.contextPath}/GestionReclamations">
             <button>Voir toutes les réclamations -></button>
         </a>
 
         <%
-            boolean isRec = (boolean) request.getAttribute("Rec");
-            if (!isRec){
+            Connection con = (Connection) request.getServletContext().getAttribute("connection");
+
+            ReclamationDAO reclamationDAO = new ReclamationDAO(con);
+            List<Reclamation> reclamations = reclamationDAO.getReclamations();
+            if(reclamations == null || reclamations.isEmpty()){
         %>
         <div>
-            <p><%= request.getAttribute("msgInfo")%></p>
+            <p>aucune reclamation</p>
         </div>
         <%
             }else{
-                List<Reclamation> reclamations = (List<Reclamation>)request.getAttribute("reclamations");
         %>
         <table>
             <thead>
@@ -72,7 +77,7 @@
                 <td><%= reclamation.getDateCreation() %></td>
                 <td><%= reclamation.getStatut() %></td>
                 <td><%= reclamation.getReponse() %></td>
-                <td></td>
+                <td><%= reclamation.getUtilisateur().getPrenom() %> <%= reclamation.getUtilisateur().getNom() %></td>
             </tr>
             <%
                     i++;

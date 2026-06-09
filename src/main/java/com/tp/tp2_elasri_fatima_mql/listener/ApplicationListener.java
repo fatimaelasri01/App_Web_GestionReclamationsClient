@@ -20,7 +20,9 @@ public class ApplicationListener implements ServletContextListener {
                 sce.getServletContext().setAttribute("connection", connection);
                 System.out.println("connection BD success");
                 int nbrVisiteurs = 0;
+                int nbrSessionActive = 0;
                 sce.getServletContext().setAttribute("nbrVisiteurs", nbrVisiteurs);
+                sce.getServletContext().setAttribute("nbrSessionActive", nbrSessionActive);
             }catch (SQLException se) {
                     System.err.println("erreur lors de la connection a la base de donnee" + se.getMessage());
             }

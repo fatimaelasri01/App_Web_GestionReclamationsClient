@@ -6,17 +6,20 @@ import jakarta.servlet.http.HttpSessionListener;
 
 @WebListener
 public class SessionListener implements HttpSessionListener {
-    private static int nbrSessionActive = 0;
 
     @Override
     public void sessionCreated(HttpSessionEvent se) {
+        int nbrSessionActive = (int)se.getSession().getServletContext().getAttribute("nbrSessionActive");
         nbrSessionActive++;
         se.getSession().getServletContext().setAttribute("nbrSessionActive", nbrSessionActive);
+        System.out.println("client connecter++");
     }
 
     @Override
     public void sessionDestroyed(HttpSessionEvent se){
+        int nbrSessionActive = (int)se.getSession().getServletContext().getAttribute("nbrSessionActive");
         nbrSessionActive--;
         se.getSession().getServletContext().setAttribute("nbrSessionActive", nbrSessionActive);
+        System.out.println("client connecter--");
     }
 }

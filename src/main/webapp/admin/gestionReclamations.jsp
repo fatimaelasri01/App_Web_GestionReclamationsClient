@@ -11,23 +11,35 @@
 <html>
 <head>
     <title>Gestion Reclamation</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin/gestionReclamation.css">
 </head>
 <body>
     <jsp:include page="/admin/headerAdmin.jsp"/>
 
-    <div>
+    <div class="reclamations">
         <h2>Gestion de Reclamations</h2>
 
         <%
-            boolean isRec = (boolean) request.getAttribute("Rec");
-            if (!isRec){
+            String msgSuccess = (String) request.getAttribute("msgSuccess");
+            if(msgSuccess != null){
         %>
-        <div>
-            <p><%= request.getAttribute("msgInfo")%></p>
-        </div>
+        <p class="message"><%= msgSuccess %></p>
         <%
-        }else{
+            }
+        %>
+
+        <%
+            String msgErr = (String) request.getAttribute("msgErreur");
+            if(msgErr != null){
+        %>
+        <p class="erreur"><%= msgErr %></p>
+        <%
+            }
+        %>
+
+        <%
             List<Reclamation> reclamations = (List<Reclamation>)request.getAttribute("reclamations");
+            if (reclamations != null){
         %>
         <table>
             <thead>
@@ -56,7 +68,7 @@
                 <td><%= reclamation.getUtilisateur().getPrenom() %> <%= reclamation.getUtilisateur().getNom() %></td>
                 <%
                     int idRec = reclamation.getIdReclamation();
-                    String pageTraitement = request.getContextPath()+"/admin/traiterReclamation.jsp?idReclamation="+idRec;
+                    String pageTraitement = request.getContextPath()+"/TraitementReclamation?idReclamation="+idRec;
                 %>
                 <td><a href="<%= pageTraitement %>">Traiter Reclamation</a></td>
             </tr>
@@ -65,6 +77,13 @@
             %>
             </tbody>
         </table>
+        <%
+        }else{
+            String msgInfo = (String)request.getAttribute("msgInfo");
+        %>
+        <div>
+            <p><%= msgInfo%></p>
+        </div>
         <%
             }
         %>

@@ -16,7 +16,7 @@ public class TraitementReclamationServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse rep) throws ServletException, IOException {
-        req.getRequestDispatcher("traiterReclamation.jsp").forward(req, rep);
+        req.getRequestDispatcher("admin/traiterReclamation.jsp").forward(req, rep);
     }
 
     protected void doPost(HttpServletRequest req, HttpServletResponse rep) throws ServletException, NumberFormatException, IOException {
@@ -32,12 +32,15 @@ public class TraitementReclamationServlet extends HttpServlet {
         boolean enregistreRep = reclamationDAO.enregistrerReponse(idReclamation, reponse);
         if(modifieStatut && enregistreRep){
             System.out.println("reclamation traitee avec success !");
+            req.getSession().setAttribute("msgSuccess", "reclamation traitee avec success !");
             //req.setAttribute("msgSuccess", "reclamation traitee avec success !");
-            req.getRequestDispatcher("gestionReclamations").forward(req, rep);
+            //req.getRequestDispatcher("/admin/gestionReclamations.jsp").forward(req, rep);
         }else{
             System.out.println("Erreur lors de traitement de reclamation !");
+            req.getSession().setAttribute("msgErreur", "Erreur lors de traitement de reclamation  !");
             //req.setAttribute("msgErreur", "Erreur lors de traitement de reclamation !");
-            req.getRequestDispatcher("gestionReclamations.jsp").forward(req, rep);
+            //req.getRequestDispatcher("/admin/gestionReclamations.jsp").forward(req, rep);
         }
+        rep.sendRedirect(req.getContextPath() + "/GestionReclamations");
     }
 }

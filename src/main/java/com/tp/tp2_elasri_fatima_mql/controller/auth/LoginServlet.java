@@ -49,11 +49,12 @@ public class LoginServlet extends HttpServlet {
                 int nbrVisiteurs = (int)getServletContext().getAttribute("nbrVisiteurs");
                 nbrVisiteurs++;
                 getServletContext().setAttribute("nbrVisiteurs", nbrVisiteurs);
+                System.out.println("nbr visiteurs++");
 
                 if(roleUtilisateur.equals("admin")){
                     req.getRequestDispatcher("/admin/accueilAdmin.jsp").forward(req, rep);
                 }else{
-                    req.getRequestDispatcher("/user/acceuilClient.jsp").forward(req, rep);
+                    req.getRequestDispatcher("/user/accueilClient.jsp").forward(req, rep);
                 }
             }
         }

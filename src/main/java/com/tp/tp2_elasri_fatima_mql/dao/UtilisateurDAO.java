@@ -48,15 +48,18 @@ public class UtilisateurDAO {
                 PreparedStatement stm = con.prepareStatement("SELECT * FROM Utilisateur WHERE idUtilisateur = ?");
                 stm.setInt(1, idUtilisateur);
                 ResultSet resultSet = stm.executeQuery();
-                Utilisateur utilisateur = new Utilisateur(
-                        resultSet.getInt("idUtilisateur"),
-                        resultSet.getString("nom"),
-                        resultSet.getString("prenom"),
-                        resultSet.getString("email"),
-                        resultSet.getString("motDePasse"),
-                        resultSet.getString("role")
-                );
-                return utilisateur;
+                if(resultSet.next()){
+                    Utilisateur utilisateur = new Utilisateur(
+                            resultSet.getInt("idUtilisateur"),
+                            resultSet.getString("nom"),
+                            resultSet.getString("prenom"),
+                            resultSet.getString("email"),
+                            resultSet.getString("motDePasse"),
+                            resultSet.getString("role")
+                    );
+                    return utilisateur;
+                }
+                return null;
             }
         }catch(SQLException se){
             System.err.println("erreur lors de la recuperation de l utilisateur " + se.getMessage());
@@ -68,12 +71,12 @@ public class UtilisateurDAO {
     public Integer totalClient(){
         try{
             Statement stm = con.createStatement();
-            ResultSet resultSet = stm.executeQuery("SELECT count(*) FROM Utilisateur WHERE role=user");
+            ResultSet resultSet = stm.executeQuery("SELECT count(*) FROM utilisateur WHERE role='user'");
             if(resultSet.next())
                 return resultSet.getInt(1);
-            return null;
+            return 0;
         }catch(SQLException se){
-            System.err.println("erreur lors de recuperation de total reclamations");
+            System.err.println("erreur lors de recuperation de total client");
             return null;
         }
     }

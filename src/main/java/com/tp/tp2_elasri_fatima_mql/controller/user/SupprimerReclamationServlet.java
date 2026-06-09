@@ -12,7 +12,7 @@ import java.sql.Connection;
 
 @WebServlet("/SupprimerReclamation")
 public class SupprimerReclamationServlet extends HttpServlet {
-    protected void doPost(HttpServletRequest req, HttpServletResponse rep) throws ServletException, NumberFormatException, IOException {
+    protected void doGet(HttpServletRequest req, HttpServletResponse rep) throws ServletException, NumberFormatException, IOException {
         int idReclamation = Integer.parseInt(req.getParameter("idReclamation"));
 
         Connection con = (Connection) getServletContext().getAttribute("connection");
@@ -21,10 +21,10 @@ public class SupprimerReclamationServlet extends HttpServlet {
 
         boolean suppRec = reclamationDAO.supprimerReclamation(idReclamation);
         if(suppRec){
-            req.setAttribute("msgSuccess", "reclamation ajoutee avec success !");
+            req.getSession().setAttribute("msgSuccess", "reclamation supprimer avec success !");
         }else{
-            req.setAttribute("msgErreur", "Erreur lors d' enregistrement de reclamation !");
+            req.getSession().setAttribute("msgErreur","Erreur lors d' suppression de reclamation !");
         }
-        //req.getRequestDispatcher("listeReclamation.jsp").forward(req, rep);
+        rep.sendRedirect(req.getContextPath() + "/ListeReclamations");
     }
 }

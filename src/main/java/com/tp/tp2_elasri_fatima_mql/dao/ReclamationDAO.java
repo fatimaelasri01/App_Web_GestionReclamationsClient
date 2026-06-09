@@ -1,6 +1,7 @@
 package com.tp.tp2_elasri_fatima_mql.dao;
 
 import com.tp.tp2_elasri_fatima_mql.model.Reclamation;
+import com.tp.tp2_elasri_fatima_mql.model.Utilisateur;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -20,7 +21,7 @@ public class ReclamationDAO {
             stm.setString(1, reclamation.getObjet());
             stm.setString(2, reclamation.getDescription());
             stm.setDate(3, new Date(System.currentTimeMillis()));
-            stm.setString(4, "En attente");
+            stm.setString(4, "En Attente");
             stm.setNull(5, Types.VARCHAR);
             stm.setInt(6, reclamation.getUtilisateur().getIdUtilisateur());
 
@@ -72,7 +73,7 @@ public class ReclamationDAO {
             stm.setInt(1, idReclamation);
             ResultSet resultSet = stm.executeQuery();
             if(resultSet.next()){
-                return new Reclamation(
+                Reclamation reclamation = new Reclamation(
                         resultSet.getInt("idReclamation"),
                         resultSet.getString("objet"),
                         resultSet.getString("description"),
@@ -81,6 +82,8 @@ public class ReclamationDAO {
                         resultSet.getString("reponse"),
                         new UtilisateurDAO(con).getUtilisateurParID(resultSet.getInt("idUtilisateur"))
                 );
+                System.out.println("reclamation");
+                return reclamation;
             }
             return null;
         }catch(SQLException se){
@@ -91,7 +94,7 @@ public class ReclamationDAO {
 
     public List<Reclamation> getReclamationParClient(int idUtilisateur){
         try{
-                PreparedStatement stm = con.prepareStatement("SELECT * FROM Reclamation WHERE idUtilisateur=?");
+            PreparedStatement stm = con.prepareStatement("SELECT * FROM Reclamation WHERE idUtilisateur=?");
             stm.setInt(1, idUtilisateur);
             ResultSet resultSet = stm.executeQuery();
             return getReclamationList(resultSet);
@@ -153,9 +156,9 @@ public class ReclamationDAO {
             ResultSet resultSet = stm.executeQuery("SELECT count(*) FROM Reclamation");
             if(resultSet.next())
                 return resultSet.getInt(1);
-            return null;
+            return 0;
         }catch(SQLException se){
-            System.err.println("erreur lors de recuperation de total reclamations");
+            System.err.println("erreur lors de recuperation de total reclamations !");
             return null;
         }
     }
@@ -167,7 +170,7 @@ public class ReclamationDAO {
             ResultSet resultSet = stm.executeQuery();
             if(resultSet.next())
                 return resultSet.getInt(1);
-            return null;
+            return 0;
         }catch(SQLException se){
             System.err.println("erreur lors de recuperation de total reclamations par statut");
             return null;
@@ -177,16 +180,20 @@ public class ReclamationDAO {
     private List<Reclamation> getReclamationList(ResultSet resultSet) throws SQLException{
         List<Reclamation> reclamations = new ArrayList<>();
         while(resultSet.next()){
-            reclamations.add(new Reclamation(
-                            resultSet.getInt("idReclamation"),
-                            resultSet.getString("objet"),
-                            resultSet.getString("description"),
-                            resultSet.getDate("dateCreation"),
-                            resultSet.getString("statut"),
-                            resultSet.getString("reponse"),
-                            new UtilisateurDAO(con).getUtilisateurParID(resultSet.getInt("idUtilisateur"))
-                    )
-            );
+            int idUtilisateur = resultSet.getInt("idUtilisateur");
+            Utilisateur utilisateur = new UtilisateurDAO(con).getUtilisateurParID(idUtilisateur);
+            if(utilisateur != null){
+                reclamations.add(new Reclamation(
+                                resultSet.getInt("idReclamation"),
+                                resultSet.getString("objet"),
+                                resultSet.getString("description"),
+                                resultSet.getDate("dateCreation"),
+                                resultSet.getString("statut"),
+                                resultSet.getString("reponse"),
+                                utilisateur
+                        )
+                );
+            }
         }
         return reclamations;
     }
